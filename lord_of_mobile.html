@@ -158,6 +158,52 @@ footer{padding:35px 0;background:#0d130f;border-top:1px solid var(--line)}
  .download{padding:70px 0}.footer-row{justify-content:center;text-align:center;flex-direction:column}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+/* Premium responsive refresh */
+:root{--bg:#0b1510;--panel:#17251c;--panel2:#203329;--gold:#edc875;--gold2:#ffedc2;--line:rgba(232,189,101,.22)}
+body{background:radial-gradient(ellipse at 50% -15%,#29442f 0,transparent 48%),#0b1510;font-family:Inter,Arial,sans-serif}
+.container{width:min(1240px,calc(100% - 64px))}
+header{background:rgba(8,17,12,.86);border-bottom-color:#d6b66c33}
+.brand{font-family:Georgia,serif;letter-spacing:.1em}
+.brand-mark{border-radius:11px;clip-path:none;box-shadow:inset 0 1px #fff8,0 5px 16px #0008}
+.nav-links a{font-size:11px;letter-spacing:.1em}
+.hero{min-height:790px;background:radial-gradient(ellipse at 75% 50%,#45613b 0,#233b2a 32%,transparent 66%),linear-gradient(180deg,#172c20,#0b1510);}
+.hero:after{content:"";position:absolute;inset:auto 0 0;height:180px;background:linear-gradient(transparent,#0b1510);pointer-events:none;z-index:-1}
+.hero-art{height:560px;filter:saturate(1.1)}
+.forest-art .valley{position:absolute;bottom:32px;left:-12%;width:124%;height:170px;background:linear-gradient(180deg,#6d8247,#314b32 65%,#182b20);clip-path:polygon(0 46%,15% 25%,30% 42%,48% 5%,66% 35%,82% 18%,100% 45%,100% 100%,0 100%);border-radius:50% 50% 0 0}
+.forest-art .pine{position:absolute;bottom:100px;width:105px;height:260px;z-index:2;background:linear-gradient(90deg,#14291d,#2d5937 52%,#183323);clip-path:polygon(50% 0,67% 22%,60% 22%,80% 43%,70% 43%,94% 68%,65% 65%,83% 88%,17% 88%,35% 65%,6% 68%,30% 43%,20% 43%,40% 22%,33% 22%);filter:drop-shadow(0 12px 9px #0007)}
+.forest-art .pine:after{content:"";position:absolute;bottom:0;left:47%;height:45px;width:10px;background:#4b3825}
+.pine-a{left:3%;transform:scale(.8);transform-origin:bottom}.pine-b{left:17%;transform:scale(1.13);transform-origin:bottom}.pine-c{left:35%;transform:scale(.72);transform-origin:bottom}.pine-d{right:3%;transform:scale(1.18);transform-origin:bottom}.pine-e{right:20%;transform:scale(.82);transform-origin:bottom}.pine-f{right:38%;transform:scale(.64);transform-origin:bottom}
+.forest-mist{position:absolute;inset:45% -10% 0;background:linear-gradient(180deg,transparent,#a4b88a22 55%,transparent);filter:blur(18px);z-index:3}
+.hero-emblem{z-index:4;right:0;bottom:12px;border-radius:999px;padding:14px 22px;backdrop-filter:blur(12px);letter-spacing:.12em}
+.moon{opacity:.9;right:18%;top:3%;box-shadow:0 0 110px #f5d68a55}
+.section{padding:112px 0}
+.section-title{font-family:Georgia,serif;letter-spacing:-.025em}
+.section-sub{font-size:15px}
+.about-visual{border-radius:24px;min-height:430px;background:radial-gradient(circle at 50% 38%,#607c49,#233a2a 60%,#132219);box-shadow:0 25px 70px #0006}
+.shield{border-radius:25px;clip-path:polygon(50% 0,92% 15%,86% 68%,50% 100%,14% 68%,8% 15%);box-shadow:0 20px 40px #0008}
+.card,.news-card{border-radius:18px;overflow:hidden;box-shadow:0 14px 35px #0003}
+.card{background:linear-gradient(145deg,#203429,#14231a);border:1px solid #d8bd7640;padding:30px;min-height:265px}
+.card:hover,.news-card:hover{border-color:#e8bd6580;box-shadow:0 22px 45px #0006}
+.card-icon{border-radius:14px;background:linear-gradient(145deg,#354d37,#1a2c20);border:1px solid #d8bd7644}
+.more-btn{margin-top:18px;padding:10px 0;border:0;border-bottom:1px solid #e8bd6580;background:transparent;color:var(--gold2);font:700 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.more-btn span{margin-left:8px;color:var(--gold)}.more-btn:hover{color:#fff}
+.gallery-grid{gap:16px}.shot{border-radius:18px;border:1px solid #e8bd6540;min-height:230px}.shot:first-child{min-height:300px}
+.news-card{border:1px solid #e8bd6533}.news-art{background:radial-gradient(circle at 50% 35%,#8b7848,#253d2b 70%)}
+.download{background:radial-gradient(ellipse at 50% 100%,#425f3b,#14251a 70%);}
+.btn,.nav-cta{border-radius:10px;clip-path:none;min-height:48px}
+.btn.secondary{border-radius:10px}
+.info-modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:22px;opacity:0;visibility:hidden;transition:.25s}
+.info-modal.active{opacity:1;visibility:visible}.modal-backdrop{position:absolute;inset:0;background:#030906d9;backdrop-filter:blur(8px)}
+.modal-panel{position:relative;width:min(520px,100%);padding:38px;border:1px solid #e8bd6570;border-radius:22px;background:linear-gradient(145deg,#263c2c,#101d15);box-shadow:0 30px 90px #000b;transform:translateY(18px);transition:.25s}
+.info-modal.active .modal-panel{transform:none}.modal-panel h2{font: bold clamp(27px,5vw,38px)/1.1 Georgia,serif;color:var(--gold2);margin:15px 0}.modal-panel p{font:15px/1.8 Arial,sans-serif;color:#d1d4c2;margin:0 0 25px}.modal-close{position:absolute;right:15px;top:12px;border:0;background:transparent;color:var(--gold2);font-size:30px;cursor:pointer}.modal-play{display:inline-flex}.modal-open{overflow:hidden}
+@media(max-width:900px){.container{width:min(100% - 40px,700px)}.hero{min-height:720px}.hero-grid{grid-template-columns:1fr 1fr}.hero-art{height:470px}.section{padding:86px 0}}
+@media(max-width:700px){
+ .container{width:calc(100% - 34px)}.nav{height:66px}.hero{padding:112px 0 40px;min-height:0}.hero-grid{grid-template-columns:1fr;gap:5px}.hero-copy{text-align:center}.hero-kicker{justify-content:center}h1{font-size:clamp(48px,14vw,72px);margin:18px 0}.hero-copy p{font-size:14px;line-height:1.75;max-width:440px}.hero-art{height:320px;max-width:440px;margin:0 auto -22px;transform:none}.moon{width:115px;height:115px;right:19%;top:0}.mountain{border-left-width:125px;border-right-width:125px;border-bottom-width:195px;bottom:40px}.forest-art .valley{height:120px;bottom:18px}.forest-art .pine{height:170px;width:70px;bottom:68px}.pine-a{left:-1%}.pine-b{left:15%}.pine-c{left:34%}.pine-d{right:-1%}.pine-e{right:15%}.pine-f{right:34%}.hero-emblem{font-size:8px;right:50%;transform:translateX(50%);bottom:4px;white-space:nowrap;padding:10px 14px}
+ .section{padding:70px 0}.section-title{font-size:clamp(31px,9vw,43px)}.section-sub{font-size:13px;line-height:1.7;margin-bottom:30px}.stats-grid{grid-template-columns:repeat(3,1fr)}.stat{padding:17px 5px;border-right:1px solid var(--line);border-bottom:0}.stat strong{font-size:21px}.stat span{font-size:8px;letter-spacing:.07em;line-height:1.4;display:block}.about-grid{gap:28px}.about-visual{min-height:250px}.shield{width:112px;height:138px;font-size:65px}.about-copy h2{text-align:left;font-size:32px}.about-copy p{font-size:14px}.feature small{font-size:11px;line-height:1.6}.cards{grid-template-columns:1fr;gap:14px}.card{min-height:0;padding:24px}.card p{font-size:13px;line-height:1.7}.gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:190px 150px 150px;gap:10px}.shot,.shot:first-child{min-height:0}.shot:first-child{grid-column:span 2}.shot .scene{font-size:56px;top:12%}.shot h3{font-size:15px}.shot span{font-size:8px}.news-grid{gap:13px}.news-card{display:grid;grid-template-columns:110px 1fr}.news-art{height:100%;min-height:135px;font-size:42px}.news-body{padding:15px}.news-body h3{font-size:17px;margin:8px 0}.news-body p{font-size:11px}.download{padding:65px 0}.download h2{font-size:36px}.footer-row{gap:18px}.modal-panel{padding:30px 24px}.modal-panel p{font-size:14px}
+}
+@media(max-width:380px){.stats-grid{grid-template-columns:1fr}.stat{border-right:0;border-bottom:1px solid var(--line)}.gallery-grid{grid-template-rows:170px 135px 135px}.hero-art{height:285px}}
+
 </style>
 </head>
 <body>
@@ -185,11 +231,13 @@ footer{padding:35px 0;background:#0d130f;border-top:1px solid var(--line)}
    </div>
    <div class="hero-note">СТРОЙ · СРАЖАЙСЯ · РАЗВИВАЙСЯ</div>
   </div>
-  <div class="hero-art" aria-label="Иллюстрация средневекового замка">
+  <div class="hero-art forest-art" aria-label="Средневековая долина с хвойным лесом">
    <div class="moon"></div><div class="mountain one"></div><div class="mountain two"></div>
-   <div class="castle-ground"></div><div class="tiny-tree t1"></div><div class="tiny-tree t2"></div>
-   <div class="castle"><div class="tower left"></div><div class="tower right"></div><div class="castle-wall"></div><div class="keep"><div class="flag"></div></div></div>
-   <div class="hero-emblem">⚜ Королевство начинается с тебя</div>
+   <div class="valley"></div>
+   <div class="pine pine-a"></div><div class="pine pine-b"></div><div class="pine pine-c"></div>
+   <div class="pine pine-d"></div><div class="pine pine-e"></div><div class="pine pine-f"></div>
+   <div class="forest-mist"></div>
+   <div class="hero-emblem">⚜ Твоё королевство начинается здесь</div>
   </div>
  </div>
 </section>
@@ -224,12 +272,12 @@ footer{padding:35px 0;background:#0d130f;border-top:1px solid var(--line)}
   <h2 class="section-title">Возможности игры</h2><div class="gold-line"></div>
   <p class="section-sub">Каждое решение приближает тебя к победе. Построй свою стратегию и стань правителем новых земель.</p>
   <div class="cards">
-   <article class="card reveal"><div class="card-icon">🏰</div><h3>Строй и улучшай</h3><p>Возводи здания, развивай замок и превращай небольшое поселение в сильное королевство.</p></article>
-   <article class="card reveal"><div class="card-icon">⚔️</div><h3>Сражайся за земли</h3><p>Отправляй армию в бой, побеждай противников и открывай путь к новым территориям.</p></article>
-   <article class="card reveal"><div class="card-icon">🌳</div><h3>Собирай ресурсы</h3><p>Организуй добычу и производство, чтобы у твоего королевства всегда были силы для роста.</p></article>
-   <article class="card reveal"><div class="card-icon">👑</div><h3>Развивай мастерство</h3><p>Продвигайся вперёд, получай награды и отмечай свои достижения на пути правителя.</p></article>
-   <article class="card reveal"><div class="card-icon">🛡️</div><h3>Укрепляй оборону</h3><p>Защищай свои владения и готовься к новым испытаниям на поле битвы.</p></article>
-   <article class="card reveal"><div class="card-icon">🏆</div><h3>Добивайся побед</h3><p>Становись сильнее с каждым сражением и оставь своё имя в истории королевства.</p></article>
+   <article class="card reveal"><div class="card-icon">🏰</div><h3>Строй и улучшай</h3><p>Возводи здания, развивай замок и превращай небольшое поселение в сильное королевство.</p><button class="more-btn" type="button" data-title="Стройка и развитие" data-info="Размещай постройки в своём королевстве, открывай новые возможности и постепенно расширяй владения. Развитие базы помогает подготовиться к следующим сражениям.">Подробнее <span aria-hidden="true">↗</span></button></article>
+   <article class="card reveal"><div class="card-icon">⚔️</div><h3>Сражайся за земли</h3><p>Отправляй армию в бой, побеждай противников и открывай путь к новым территориям.</p><button class="more-btn" type="button" data-title="Битвы за территории" data-info="Главный режим LORD OF MOBILE — бой за земли противника. Побеждай врагов, захватывай участки и продвигайся к победе над вражеским королевством.">Подробнее <span aria-hidden="true">↗</span></button></article>
+   <article class="card reveal"><div class="card-icon">🌳</div><h3>Собирай ресурсы</h3><p>Организуй добычу и производство, чтобы у твоего королевства всегда были силы для роста.</p><button class="more-btn" type="button" data-title="Ресурсы и производство" data-info="Развивай хозяйство: лесорубы и постройки помогают получать ресурсы. Используй заработанную в игре валюту для строительства и расширения королевства.">Подробнее <span aria-hidden="true">↗</span></button></article>
+   <article class="card reveal"><div class="card-icon">👑</div><h3>Развивай мастерство</h3><p>Продвигайся вперёд, получай награды и отмечай свои достижения на пути правителя.</p><button class="more-btn" type="button" data-title="Путь мастерства" data-info="Отслеживай свой игровой прогресс и открывай награды по мере продвижения. Мастерство показывает достижения игрока и отличается от обычного уровня.">Подробнее <span aria-hidden="true">↗</span></button></article>
+   <article class="card reveal"><div class="card-icon">🛡️</div><h3>Укрепляй оборону</h3><p>Защищай свои владения и готовься к новым испытаниям на поле битвы.</p><button class="more-btn" type="button" data-title="Защита владений" data-info="Продумывай развитие своей территории и используй армию, чтобы удерживать захваченные земли. Каждое улучшение помогает сделать королевство устойчивее.">Подробнее <span aria-hidden="true">↗</span></button></article>
+   <article class="card reveal"><div class="card-icon">🏆</div><h3>Добивайся побед</h3><p>Становись сильнее с каждым сражением и оставь своё имя в истории королевства.</p><button class="more-btn" type="button" data-title="Победы и достижения" data-info="Побеждай в битвах, зарабатывай игровую валюту и открывай новые этапы развития. Каждая победа становится частью истории твоего королевства.">Подробнее <span aria-hidden="true">↗</span></button></article>
   </div>
  </div>
 </section>
@@ -268,17 +316,22 @@ footer{padding:35px 0;background:#0d130f;border-top:1px solid var(--line)}
   <h2>Стань лордом своего мира</h2>
   <p>Готов построить королевство и привести свою армию к победе? Присоединяйся к миру LORD OF MOBILE.</p>
   <!-- ЗАМЕНИТЕ # НА РЕАЛЬНУЮ ССЫЛКУ GOOGLE PLAY -->
-  <a class="btn" href="#" id="playButton">▶ Скоро в Google Play</a>
+  <a class="btn" href="https://play.google.com/store/apps/details?id=com.Lord_Of_Mobile" target="_blank" rel="noopener" id="playButton">▶ Открыть в Google Play</a>
   <div class="hero-note">LORD OF MOBILE · ТВОЁ КОРОЛЕВСТВО — ТВОИ ПРАВИЛА</div>
  </div>
 </section>
 </main>
 
+<div class="info-modal" id="infoModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modal-backdrop" data-close="true"></div>
+ <div class="modal-panel"><button class="modal-close" type="button" aria-label="Закрыть">×</button><div class="eyebrow">LORD OF MOBILE · ИГРОВОЙ МИР</div><h2 id="modalTitle"></h2><p id="modalText"></p><a class="btn modal-play" href="https://play.google.com/store/apps/details?id=com.Lord_Of_Mobile" target="_blank" rel="noopener">Открыть игру</a></div>
+</div>
+
 <footer>
  <div class="container footer-row">
   <div><div class="footer-brand">♜ LORD OF MOBILE</div><div class="footer-copy">© <span id="year"></span> LORD OF MOBILE. Все права защищены.</div></div>
   <div class="socials" aria-label="Социальные сети">
-   <a href="#" aria-label="YouTube">YT</a><a href="#" aria-label="TikTok">TT</a><a href="#" aria-label="Instagram">IG</a>
+   <a href="https://tiktok.com/@lord_of_mobile" target="_blank" rel="noopener" aria-label="TikTok">TT</a><a href="https://www.instagram.com/lord.of.mobile_official" target="_blank" rel="noopener" aria-label="Instagram">IG</a><a href="https://play.google.com/store/apps/dev?id=5270947510766602082" target="_blank" rel="noopener" aria-label="DOOOR в Google Play">GP</a>
   </div>
   <div class="footer-copy">Официальный сайт игры</div>
  </div>
@@ -314,12 +367,21 @@ window.addEventListener('scroll', () => {
   header.style.boxShadow = window.scrollY > 20 ? '0 8px 28px #0006' : 'none';
 },{passive:true});
 
-document.getElementById('playButton').addEventListener('click', event => {
-  if (event.currentTarget.getAttribute('href') === 'https://play.google.com/store/apps/details?id=com.Lord_Of_Mobile') {
-    event.preventDefault();
-    alert('Ссылка Google Play пока не добавлен. Вставьте ссылку на страницу LORD OF MOBILE в Google Play в атрибут href этой кнопки.');
-  }
-});
+
+
+const infoModal = document.getElementById('infoModal');
+const modalTitle = document.getElementById('modalTitle');
+const modalText = document.getElementById('modalText');
+function closeInfoModal(){ infoModal.classList.remove('active'); infoModal.setAttribute('aria-hidden','true'); document.body.classList.remove('modal-open'); }
+document.querySelectorAll('.more-btn').forEach(button => button.addEventListener('click', () => {
+  modalTitle.textContent = button.dataset.title;
+  modalText.textContent = button.dataset.info;
+  infoModal.classList.add('active'); infoModal.setAttribute('aria-hidden','false'); document.body.classList.add('modal-open');
+}));
+infoModal.querySelector('.modal-close').addEventListener('click', closeInfoModal);
+infoModal.querySelector('.modal-backdrop').addEventListener('click', closeInfoModal);
+document.addEventListener('keydown', event => { if(event.key === 'Escape') closeInfoModal(); });
+
 </script>
 </body>
 </html>
