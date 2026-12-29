@@ -1,125 +1,171 @@
-<!-- LORD OF MOBILE: анимации. Вставьте весь этот код прямо перед </body> -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="LORD OF MOBILE — строй своё королевство, собирай армию и завоёвывай новые земли!">
+<title>LORD OF MOBILE — Официальный сайт</title>
 <style>
-#fxBar{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#b94936,#edc875,#fff3cc);box-shadow:0 0 14px #edc875;z-index:60}
-#fxEmbers{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
-.fx-spark{position:fixed;width:6px;height:6px;border-radius:50%;background:#ffd880;box-shadow:0 0 10px 3px #ff9d35;pointer-events:none;z-index:200}
-.nav-links a.fx-on{color:var(--gold);text-shadow:0 0 12px #edc875}
-.btn,.nav-cta{position:relative;overflow:hidden}
-.btn:after,.nav-cta:after{content:"";position:absolute;top:0;bottom:0;width:35%;left:-60%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,#fff9,transparent)}
-.card{transform-style:preserve-3d}
-.card:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(240px circle at var(--x,50%) var(--y,50%),#ffd98040,transparent 70%)}
-.card:hover:before{opacity:1}
-@media(prefers-reduced-motion:no-preference){
- h1{background:linear-gradient(105deg,#f9e8bd 35%,#fff 45%,#e0a63f 55%,#f9e8bd 70%) 0 0/260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 5px 0 #75502a) drop-shadow(0 0 22px #edc87555)}
- .hero-copy h1{animation:fxShine 5s linear infinite}
- .btn:after,.nav-cta:after{animation:fxSweep 3.6s ease-in-out infinite}
- .moon{animation:fxMoon 4s ease-in-out infinite}
- .forest-art .pine{transform-origin:bottom;animation:fxSway 5s ease-in-out infinite alternate}
- .forest-art .pine:nth-of-type(even){animation-duration:6.5s;animation-delay:-3s}
- .forest-mist{animation:fxMist 9s ease-in-out infinite alternate}
- .shield{animation:fxShield 5s ease-in-out infinite}
- .about-visual:before{border-style:dashed;animation:fxSpin 30s linear infinite}
- .about-visual:after{border-top:3px solid #edc875;animation:fxSpin 7s linear infinite reverse}
- .shot .scene{animation:fxBob 4s ease-in-out infinite}
- .download:before{animation:fxBob 6s ease-in-out infinite}
-}
-@keyframes fxShine{from{background-position:100% 0}to{background-position:-160% 0}}
-@keyframes fxSweep{0%,55%{left:-60%}85%,100%{left:140%}}
-@keyframes fxMoon{50%{box-shadow:0 0 170px 25px #f5d68a77}}
-@keyframes fxSway{from{rotate:-2deg}to{rotate:2deg}}
-@keyframes fxMist{from{translate:-7% 0}to{translate:7% 0}}
-@keyframes fxShield{50%{translate:0 -14px;filter:drop-shadow(0 0 28px #edc875)}}
-@keyframes fxSpin{to{rotate:360deg}}
-@keyframes fxBob{50%{translate:0 -10px}}
+:root{--g:#edc875;--g2:#ffedc2;--m:#b9b9a2;--l:#e8bd6540}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:#0b1510;color:#f4e8cc;font:15px/1.7 Arial,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:Georgia,serif;color:var(--g2);line-height:1.15;margin:0 0 12px}
+header{position:fixed;top:0;width:100%;z-index:9;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;padding:14px 5%;background:#08110ce6;border-bottom:1px solid var(--l)}
+header b{color:var(--g2);font:bold 18px Georgia,serif}
+nav{display:flex;gap:18px;flex-wrap:wrap;font-size:13px}nav a:hover{color:var(--g)}
+#bar{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--g);transform-origin:0 0;transform:scaleX(0);z-index:10}
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:110px 20px 200px;overflow:hidden;background:radial-gradient(ellipse at 50% 70%,#45613b,#172c20 45%,#0b1510)}
+.hero>*{position:relative;z-index:2}
+canvas{position:absolute!important;inset:0;width:100%;height:100%;z-index:1!important;pointer-events:none}
+.moon{position:absolute!important;z-index:0!important;width:170px;height:170px;border-radius:50%;top:13%;right:12%;background:radial-gradient(circle at 35% 35%,#fff0c1,#cda85c 62%,#805b32);animation:moon 4s ease-in-out infinite}
+.forest{position:absolute!important;bottom:0;left:0;width:100%;height:190px;display:flex;align-items:flex-end;justify-content:space-around;z-index:1!important}
+.forest i{width:11%;max-width:100px;height:var(--h);background:linear-gradient(90deg,#14291d,#2d5937,#183323);clip-path:polygon(50% 0,72% 30%,62% 30%,86% 60%,70% 60%,100% 100%,0 100%,30% 60%,14% 60%,38% 30%,28% 30%);transform-origin:bottom;animation:sway 5s ease-in-out infinite alternate}
+.forest i:nth-child(even){animation-duration:7s;animation-delay:-3s}
+h1{font-size:clamp(50px,11vw,120px);background:linear-gradient(105deg,#f9e8bd 35%,#fff 45%,#e0a63f 55%,#f9e8bd 70%) 0 0/260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite;filter:drop-shadow(0 6px 0 #75502a)}
+.hero p{max-width:520px}
+.btn{display:inline-block;position:relative;overflow:hidden;margin:8px;padding:14px 26px;border-radius:10px;background:linear-gradient(#f2d38e,#b77b34);color:#281d12;font-weight:bold;box-shadow:0 5px 0 #69451f;transition:translate .2s}
+.btn:hover{translate:0 -3px}
+.btn:after{content:"";position:absolute;top:0;bottom:0;width:35%;left:-60%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,#fff9,transparent);animation:sweep 3.5s infinite}
+section{padding:80px 20px;max-width:1140px;margin:auto;text-align:center}
+h2{font-size:clamp(30px,5vw,48px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:34px}
+.card{padding:28px 22px;border:1px solid var(--l);border-radius:18px;background:linear-gradient(145deg,#24382a,#132219);transition:transform .2s,border-color .2s;color:var(--m)}
+.card:hover{border-color:var(--g);box-shadow:0 0 30px #edc87533}
+.card i{display:block;font-style:normal;font-size:52px;animation:bob 4s ease-in-out infinite}
+summary{cursor:pointer;color:var(--g);font-weight:bold;margin-top:10px}
+footer{padding:35px 20px;text-align:center;border-top:1px solid var(--l);color:var(--m)}
+footer a{margin:0 10px;color:var(--g)}
+@keyframes shine{from{background-position:100% 0}to{background-position:-160% 0}}
+@keyframes sweep{60%{left:-60%}100%{left:140%}}
+@keyframes moon{50%{box-shadow:0 0 140px 25px #f5d68a77}}
+@keyframes sway{from{rotate:-2deg}to{rotate:2deg}}
+@keyframes bob{50%{translate:0 -9px}}
+@media(prefers-reduced-motion:reduce){*,*:after{animation:none!important;scroll-behavior:auto!important}}
+.castle{position:absolute!important;bottom:0;left:50%;translate:-50% 0;width:min(330px,85vw);z-index:2!important}
+.flag{animation:wave 1.2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:left}
+.star{position:absolute!important;top:12%;left:10%;width:110px;height:2px;background:linear-gradient(90deg,transparent,#fff);rotate:25deg;opacity:0;animation:star 7s ease-in infinite}
+#field{position:relative;height:380px;margin-top:20px;overflow:hidden;border:1px solid var(--l);border-radius:18px;background:linear-gradient(#14251f,#3f5a32);touch-action:manipulation;user-select:none}
+#field button{position:absolute;border:0;background:none;font-size:44px;padding:6px;cursor:crosshair}
+#wall{position:absolute;bottom:0;width:100%;font-size:52px}
+#hud{font-size:20px;color:var(--g)}
+button.btn{border:0;font:bold 15px Arial,sans-serif;cursor:pointer}
+@keyframes wave{to{transform:skewY(12deg) scaleX(.85)}}
+@keyframes star{0%{opacity:0;translate:0 0}3%{opacity:1}14%,100%{opacity:0;translate:320px 150px}}
 </style>
-<div id="fxBar"></div>
+</head>
+<body>
+<div id="bar"></div>
+<header>
+<b>♜ LORD OF MOBILE</b>
+<nav><a href="#about">Об игре</a><a href="#features">Возможности</a><a href="#gallery">Галерея</a><a href="#news">Новости</a><a href="#game">Мини-игра</a><a href="#download">Играть</a></nav>
+</header>
+<div class="hero">
+<div class="moon"></div>
+<h1>LORD<br>OF MOBILE</h1>
+<p>Построй могущественное королевство, собери армию храбрых воинов и отправляйся завоёвывать новые земли. Твоя легенда начинается здесь.</p>
+<div><a class="btn" href="#download">⚔ Начать игру</a><a class="btn" href="#about">Узнать больше</a></div>
+<div class="forest"><i style="--h:60%"></i><i style="--h:95%"></i><i style="--h:70%"></i><i style="--h:50%"></i><i style="--h:80%"></i><i style="--h:100%"></i><i style="--h:65%"></i></div>
+<div class="star"></div><div class="star" style="left:55%;top:6%;animation-delay:3.5s"></div>
+<svg class="castle" viewBox="0 0 300 180" aria-hidden="true">
+<path fill="#8c8062" d="M30 180V60h10v12h10V60h10v12h10V60h10v45h30V75h10v12h12V75h16v12h12V75h10v30h30V60h10v12h10V60h10v12h10V60h10v120z"/>
+<path fill="#2a241a" d="M128 180v-35a22 22 0 0 1 44 0v35z"/>
+<path fill="#ffc65c" d="M47 95h12v22H47zM241 95h12v22h-12zM144 98h12v18h-12z"/>
+<path stroke="#e8bd65" stroke-width="3" d="M55 60V20M245 60V20M150 75V30"/>
+<path class="flag" fill="#b94936" d="M57 20h32l-8 10 8 10H57z"/><path class="flag" fill="#b94936" d="M247 20h32l-8 10 8 10h-32z"/><path class="flag" fill="#edc875" d="M152 30h32l-8 9 8 9h-32z"/>
+</svg>
+<canvas id="c"></canvas>
+</div>
+
+<section id="about">
+<h2>Создай королевство. Стань легендой.</h2>
+<p>LORD OF MOBILE — игра о сражениях, строительстве и развитии собственного королевства. Расширяй владения, добывай ресурсы, улучшай постройки и готовь войско к новым испытаниям.</p>
+</section>
+
+<section id="features"><h2>Возможности игры</h2>
+<div class="grid">
+<div class="card"><i>🏰</i><h3>Строй и улучшай</h3>Возводи здания и развивай замок.<details><summary>Подробнее</summary>Размещай постройки, открывай новые возможности и расширяй владения.</details></div>
+<div class="card"><i>⚔️</i><h3>Сражайся за земли</h3>Отправляй армию в бой.<details><summary>Подробнее</summary>Побеждай врагов, захватывай участки и продвигайся к победе над вражеским королевством.</details></div>
+<div class="card"><i>🌳</i><h3>Собирай ресурсы</h3>Организуй добычу и производство.<details><summary>Подробнее</summary>Лесорубы и постройки помогают получать ресурсы для роста королевства.</details></div>
+<div class="card"><i>👑</i><h3>Развивай мастерство</h3>Получай награды и отмечай достижения.<details><summary>Подробнее</summary>Мастерство показывает достижения игрока и отличается от обычного уровня.</details></div>
+<div class="card"><i>🛡️</i><h3>Укрепляй оборону</h3>Защищай свои владения.<details><summary>Подробнее</summary>Используй армию, чтобы удерживать захваченные земли.</details></div>
+<div class="card"><i>🏆</i><h3>Добивайся побед</h3>Становись сильнее с каждым сражением.<details><summary>Подробнее</summary>Побеждай, зарабатывай игровую валюту и открывай новые этапы развития.</details></div>
+</div></section>
+
+<section id="gallery"><h2>Галерея</h2><p>Здесь появятся скриншоты игры.</p>
+<div class="grid">
+<div class="card"><i>🏰</i><h3>Королевство</h3>Твоя крепость и владения</div>
+<div class="card"><i>⚔️</i><h3>Сражение</h3>Битва за новые земли</div>
+<div class="card"><i>🌲</i><h3>Ресурсы</h3>Развитие и производство</div>
+<div class="card"><i>🛡️</i><h3>Воины</h3>Твоя армия</div>
+<div class="card"><i>👑</i><h3>Путь правителя</h3>Награды и достижения</div>
+</div></section>
+
+<section id="news"><h2>Новости и обновления</h2>
+<div class="grid">
+<div class="card"><i>🏰</i><h3>Новые облики замка</h3>Следи за обновлениями внешнего вида королевства и его построек.</div>
+<div class="card"><i>⚔️</i><h3>Больше битв и побед</h3>Собирай войско, сражайся и расширяй границы своих владений.</div>
+<div class="card"><i>👑</i><h3>Твой путь мастерства</h3>Развивай королевство, открывай награды и становись сильнее.</div>
+</div></section>
+
+<section id="game"><h2>Защити замок</h2>
+<p>Нажимай на врагов, пока они не дошли до стен.</p>
+<div id="hud" aria-live="polite">Готов к бою?</div>
+<div id="field"><div id="wall">🏰🛡️🏰</div></div>
+<button class="btn" id="go" type="button">⚔ В бой</button></section>
+<section id="download"><h2>Стань лордом своего мира</h2>
+<p>Готов построить королевство и привести свою армию к победе?</p>
+<a class="btn" href="https://play.google.com/store/apps/details?id=com.Lord_Of_Mobile" target="_blank" rel="noopener">▶ Открыть в Google Play</a>
+</section>
+
+<footer>
+<a href="https://tiktok.com/@lord_of_mobile" target="_blank" rel="noopener">TikTok</a>
+<a href="https://www.instagram.com/lord.of.mobile_official" target="_blank" rel="noopener">Instagram</a>
+<a href="https://play.google.com/store/apps/dev?id=5270947510766602082" target="_blank" rel="noopener">Google Play</a>
+<p>© 2026 LORD OF MOBILE. Все права защищены.</p>
+</footer>
+
 <script>
-(() => {
-  const bar = document.getElementById('fxBar');
-  const links = [...document.querySelectorAll('.nav-links a')];
-  const onScroll = () => {
-    const max = document.documentElement.scrollHeight - innerHeight;
-    bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
-    let current = '#home';
-    document.querySelectorAll('main section[id]').forEach(s => {
-      if (s.getBoundingClientRect().top < innerHeight * .4) current = '#' + s.id;
-    });
-    links.forEach(a => a.classList.toggle('fx-on', a.getAttribute('href') === current));
-  };
-  addEventListener('scroll', onScroll, {passive:true});
-  onScroll();
-
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  // Искры над долиной
-  const hero = document.querySelector('.hero');
-  const canvas = document.createElement('canvas');
-  canvas.id = 'fxEmbers';
-  hero.appendChild(canvas);
-  const ctx = canvas.getContext('2d');
-  let w, h, visible = true;
-  const resize = () => { w = canvas.width = hero.clientWidth; h = canvas.height = hero.clientHeight; };
-  addEventListener('resize', resize);
-  resize();
-  const embers = Array.from({length: innerWidth < 700 ? 35 : 80}, () => ({
-    x: Math.random(), y: Math.random(), r: Math.random() * 2 + .6, v: Math.random() * .0012 + .0004
-  }));
-  new IntersectionObserver(e => visible = e[0].isIntersecting).observe(hero);
-  (function draw(t) {
-    requestAnimationFrame(draw);
-    if (!visible) return;
-    ctx.clearRect(0, 0, w, h);
-    ctx.shadowBlur = 12;
-    ctx.shadowColor = '#ff9d35';
-    embers.forEach((p, i) => {
-      p.y -= p.v;
-      if (p.y < 0) { p.y = 1; p.x = Math.random(); }
-      ctx.globalAlpha = p.y * (.6 + .4 * Math.sin(t / 300 + i));
-      ctx.fillStyle = '#ffd880';
-      ctx.beginPath();
-      ctx.arc(p.x * w + Math.sin(t / 900 + i) * 18, p.y * h, p.r, 0, 7);
-      ctx.fill();
-    });
-  })(0);
-
-  // Глубина: луна, горы и лес следуют за мышью
-  const layers = [['.moon',8],['.mountain',14],['.valley',22],['.pine',34]];
-  hero.addEventListener('pointermove', e => {
-    if (e.pointerType !== 'mouse') return;
-    const dx = e.clientX / innerWidth - .5, dy = e.clientY / innerHeight - .5;
-    layers.forEach(([sel, k]) => hero.querySelectorAll('.hero-art ' + sel).forEach(el => {
-      // у сосен свойство translate свободно: покачивание использует rotate
-      el.style.translate = `${-dx * k}px ${-dy * k / 2}px`;
-    }));
-  });
-
-  // 3D-наклон карточек
-  document.querySelectorAll('.card').forEach(card => {
-    card.addEventListener('pointermove', e => {
-      if (e.pointerType !== 'mouse') return;
-      const b = card.getBoundingClientRect();
-      const x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
-      card.style.setProperty('--x', x * 100 + '%');
-      card.style.setProperty('--y', y * 100 + '%');
-      card.style.transform = `perspective(700px) rotateX(${(.5 - y) * 10}deg) rotateY(${(x - .5) * 10}deg) translateY(-6px)`;
-    });
-    card.addEventListener('pointerleave', () => card.style.transform = '');
-  });
-
-  // Сноп искр при нажатии
-  addEventListener('pointerdown', e => {
-    if (!e.target.closest('.btn,.nav-cta,.more-btn,.shot')) return;
-    for (let i = 0; i < 18; i++) {
-      const s = document.createElement('i');
-      s.className = 'fx-spark';
-      s.style.left = e.clientX + 'px';
-      s.style.top = e.clientY + 'px';
-      document.body.appendChild(s);
-      const a = Math.PI * 2 * i / 18, d = 40 + Math.random() * 60;
-      s.animate([{transform:'none', opacity:1},
-        {transform:`translate(${Math.cos(a) * d}px,${Math.sin(a) * d + 30}px) scale(0)`, opacity:0}],
-        {duration:700, easing:'ease-out'}).onfinish = () => s.remove();
-    }
-  });
+const c=document.getElementById('c'),x=c.getContext('2d');
+const size=()=>{c.width=c.offsetWidth;c.height=c.offsetHeight};
+size();addEventListener('resize',size);
+const p=Array.from({length:60},()=>({x:Math.random(),y:Math.random(),v:Math.random()*.0015+.0005}));
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)(function draw(){
+  x.clearRect(0,0,c.width,c.height);x.fillStyle='#ffd880';x.shadowColor='#ff9d35';x.shadowBlur=12;
+  for(const q of p){q.y-=q.v;if(q.y<0)q.y=1;x.globalAlpha=q.y;x.beginPath();x.arc(q.x*c.width+Math.sin(q.y*20)*15,q.y*c.height,2,0,7);x.fill()}
+  requestAnimationFrame(draw);
 })();
+addEventListener('scroll',()=>bar.style.transform=`scaleX(${scrollY/(document.documentElement.scrollHeight-innerHeight)})`,{passive:true});
+document.querySelectorAll('.card').forEach(el=>{
+  el.onpointermove=e=>{if(e.pointerType!=='mouse')return;const b=el.getBoundingClientRect();
+    el.style.transform=`perspective(700px) rotateX(${(.5-(e.clientY-b.top)/b.height)*9}deg) rotateY(${((e.clientX-b.left)/b.width-.5)*9}deg)`};
+  el.onpointerleave=()=>el.style.transform='';
+});
+
+const field=document.getElementById('field'),hud=document.getElementById('hud'),go=document.getElementById('go');
+let foes=[],score=0,lives=3,best=0,on=false,last=0,wait=0;
+try{best=+localStorage.getItem('lomBest')||0}catch(e){}
+const show=()=>hud.textContent=`⚔ ${score}   ❤ ${lives}   🏆 ${best}`;
+go.onclick=()=>{foes.forEach(f=>f.el.remove());foes=[];score=0;lives=3;wait=0;on=true;go.hidden=true;show();last=performance.now();requestAnimationFrame(tick)};
+function spawn(){
+  const el=document.createElement('button'),f={el,y:0};
+  el.type='button';el.textContent=['👹','👺','🐲'][Math.random()*3|0];el.setAttribute('aria-label','Враг');
+  el.style.left=Math.random()*80+5+'%';el.style.top=0;
+  el.onpointerdown=el.onclick=()=>{if(!on||!foes.includes(f))return;foes.splice(foes.indexOf(f),1);score++;el.textContent='💥';setTimeout(()=>el.remove(),250);show()};
+  field.appendChild(el);foes.push(f);
+}
+function tick(t){
+  const dt=Math.min(t-last,50);last=t;wait-=dt;
+  if(wait<=0){spawn();wait=Math.max(1100-score*20,420)}
+  for(const f of [...foes]){
+    f.y+=dt*(.06+score*.0025);f.el.style.top=f.y+'px';
+    if(f.y>field.clientHeight-110){f.el.remove();foes.splice(foes.indexOf(f),1);lives--;show()}
+  }
+  if(lives>0)return requestAnimationFrame(tick);
+  on=false;best=Math.max(best,score);try{localStorage.setItem('lomBest',best)}catch(e){}
+  hud.textContent=`Замок пал! Побеждено врагов: ${score}. Рекорд: ${best}`;
+  go.textContent='↻ Ещё раз';go.hidden=false;
+}
 </script>
+</body>
+</html>
