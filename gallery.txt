@@ -1,0 +1,14 @@
+# Формат: имя файла | подпись
+zamok.jpg | Королевский замок
+korol.jpg | Статуя короля
+bashnya.jpg | Башни и поля
+melnica.jpg | Деревня у мельницы
+most.jpg | Мост и водопад
+doroga.jpg | Дорога к замку
+mir.jpg | Мир LORD OF MOBILE
+chest.jpg | Сундуки
+crown.jpg | Корона правителя
+sword.jpg | Оружие
+shield.jpg | Защита
+horse.jpg | Конница
+crystal.jpg | Кристаллы
