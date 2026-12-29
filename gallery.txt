@@ -1,14 +1,13 @@
 # Формат: имя файла | подпись
-zamok.jpg | Королевский замок
-korol.jpg | Статуя короля
-bashnya.jpg | Башни и поля
-melnica.jpg | Деревня у мельницы
-most.jpg | Мост и водопад
-doroga.jpg | Дорога к замку
-mir.jpg | Мир LORD OF MOBILE
-chest.jpg | Сундуки
-crown.jpg | Корона правителя
-sword.jpg | Оружие
-shield.jpg | Защита
-horse.jpg | Конница
-crystal.jpg | Кристаллы
+3d-scena.jpg | Королевство в 3D
+3d-zamok.jpg | Замок
+3d-dom.jpg | Дом
+3d-melnica.jpg | Мельница
+3d-bashnya.jpg | Сторожевая башня
+3d-scena-front.jpg | Вид на ворота
+3d-scena-top.jpg | Карта королевства
+3d-scena-left.jpg | Вид с запада
+3d-zamok-front.jpg | Ворота замка
+3d-zamok-side.jpg | Крепостные стены
+3d-dom-front.jpg | Дом вблизи
+3d-melnica-front.jpg | Крылья мельницы
