@@ -1,387 +1,125 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#171d19">
-<meta name="description" content="LORD OF MOBILE — строй своё королевство, собирай армию и завоёвывай новые земли!">
-<title>LORD OF MOBILE — Официальный сайт</title>
+<!-- LORD OF MOBILE: анимации. Вставьте весь этот код прямо перед </body> -->
 <style>
-:root{
-  --bg:#111813;--panel:#1c2820;--panel2:#26362a;--gold:#e8bd65;--gold2:#ffe2a0;
-  --cream:#f4e8cc;--muted:#b9b49f;--green:#6e9b58;--red:#a94d3e;
-  --line:rgba(232,189,101,.25);--shadow:0 22px 60px rgba(0,0,0,.38)
+#fxBar{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#b94936,#edc875,#fff3cc);box-shadow:0 0 14px #edc875;z-index:60}
+#fxEmbers{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.fx-spark{position:fixed;width:6px;height:6px;border-radius:50%;background:#ffd880;box-shadow:0 0 10px 3px #ff9d35;pointer-events:none;z-index:200}
+.nav-links a.fx-on{color:var(--gold);text-shadow:0 0 12px #edc875}
+.btn,.nav-cta{position:relative;overflow:hidden}
+.btn:after,.nav-cta:after{content:"";position:absolute;top:0;bottom:0;width:35%;left:-60%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,#fff9,transparent)}
+.card{transform-style:preserve-3d}
+.card:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(240px circle at var(--x,50%) var(--y,50%),#ffd98040,transparent 70%)}
+.card:hover:before{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+ h1{background:linear-gradient(105deg,#f9e8bd 35%,#fff 45%,#e0a63f 55%,#f9e8bd 70%) 0 0/260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 5px 0 #75502a) drop-shadow(0 0 22px #edc87555)}
+ .hero-copy h1{animation:fxShine 5s linear infinite}
+ .btn:after,.nav-cta:after{animation:fxSweep 3.6s ease-in-out infinite}
+ .moon{animation:fxMoon 4s ease-in-out infinite}
+ .forest-art .pine{transform-origin:bottom;animation:fxSway 5s ease-in-out infinite alternate}
+ .forest-art .pine:nth-of-type(even){animation-duration:6.5s;animation-delay:-3s}
+ .forest-mist{animation:fxMist 9s ease-in-out infinite alternate}
+ .shield{animation:fxShield 5s ease-in-out infinite}
+ .about-visual:before{border-style:dashed;animation:fxSpin 30s linear infinite}
+ .about-visual:after{border-top:3px solid #edc875;animation:fxSpin 7s linear infinite reverse}
+ .shot .scene{animation:fxBob 4s ease-in-out infinite}
+ .download:before{animation:fxBob 6s ease-in-out infinite}
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:88px}
-body{margin:0;background:var(--bg);color:var(--cream);font-family:Georgia,"Times New Roman",serif;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.16;background-image:radial-gradient(#d6bd83 0.6px,transparent .6px);background-size:7px 7px}
-a{color:inherit;text-decoration:none}
-button{font:inherit}
-.container{width:min(1160px,calc(100% - 40px));margin:auto}
-.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:.22em;font:700 11px/1.5 Arial,sans-serif}
-.section{padding:100px 0;position:relative}
-.section-title{text-align:center;margin:0 auto 16px;font-size:clamp(32px,5vw,54px);line-height:1.05;color:var(--gold2);text-shadow:0 3px 0 #5d4020}
-.section-sub{text-align:center;color:var(--muted);max-width:650px;margin:0 auto 48px;font:15px/1.8 Arial,sans-serif}
-.gold-line{height:2px;width:74px;margin:20px auto 24px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-/* Header */
-header{position:fixed;z-index:20;top:0;left:0;width:100%;background:rgba(15,22,17,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:.3s}
-.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.brand{display:flex;align-items:center;gap:11px;font-weight:bold;letter-spacing:.08em;color:var(--gold2);font-size:18px;white-space:nowrap}
-.brand-mark{width:38px;height:43px;display:grid;place-items:center;clip-path:polygon(50% 0,94% 17%,88% 72%,50% 100%,12% 72%,6% 17%);background:linear-gradient(145deg,#f8df9c,#9c692b);color:#302216;font-size:23px;text-shadow:0 1px #fff}
-.nav-links{display:flex;align-items:center;gap:27px;font:700 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#d8d0bc}
-.nav-links a{transition:.2s}.nav-links a:hover{color:var(--gold)}
-.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 22px;border:1px solid #f5d58d;background:linear-gradient(180deg,#f2d38e,#b77b34);color:#281d12;font:800 12px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;box-shadow:0 5px 0 #69451f,0 12px 25px #0005;clip-path:polygon(7% 0,93% 0,100% 18%,100% 82%,93% 100%,7% 100%,0 82%,0 18%);transition:.2s;cursor:pointer}
-.nav-cta{padding:12px 17px;font-size:10px}
-.btn:hover,.nav-cta:hover{transform:translateY(-3px);filter:brightness(1.08)}
-.btn:active,.nav-cta:active{transform:translateY(2px);box-shadow:0 2px 0 #69451f}
-.menu-toggle{display:none;background:none;border:1px solid var(--line);color:var(--gold);font-size:24px;padding:6px 11px;cursor:pointer}
-/* Hero */
-.hero{min-height:760px;padding:140px 0 85px;display:flex;align-items:center;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 72% 46%,#536b3b 0,#283c2a 28%,transparent 62%),linear-gradient(180deg,#1a2a21 0%,#17251c 64%,#111813 100%)}
-.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(12,19,14,.95) 0%,rgba(12,19,14,.74) 42%,rgba(12,19,14,.08) 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cpath d='M0 90H180M90 0V180' stroke='%23e6c77c' stroke-opacity='.05'/%3E%3C/svg%3E")}
-.hero-grid{display:grid;grid-template-columns:1fr 1.08fr;align-items:center;gap:35px}
-.hero-copy{position:relative;z-index:2;animation:rise .9s both}
-.hero-kicker{display:flex;align-items:center;gap:12px;color:var(--gold);font:700 11px Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase}
-.hero-kicker:before{content:"";width:38px;height:1px;background:var(--gold)}
-h1{font-size:clamp(48px,7.4vw,92px);line-height:.88;letter-spacing:-.045em;margin:24px 0;color:#f9e8bd;text-shadow:0 5px 0 #75502a,0 14px 30px #0008}
-h1 span{display:block;color:var(--gold);font-size:.57em;letter-spacing:.15em;margin-top:17px}
-.hero-copy p{font:16px/1.85 Arial,sans-serif;color:#d3d1bf;max-width:490px;margin:28px 0 34px}
-.hero-actions{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
-.btn.secondary{background:rgba(15,25,18,.55);color:var(--gold2);box-shadow:none;border:1px solid var(--gold);clip-path:none}
-.hero-note{font:11px Arial,sans-serif;color:#c5c0ad;margin-top:24px;letter-spacing:.08em}
-.hero-art{height:510px;position:relative;animation:floatIn 1.1s .15s both}
-.moon{position:absolute;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff0c1,#cda85c 62%,#805b32);right:15%;top:4%;box-shadow:0 0 90px #f5d68a55}
-.mountain{position:absolute;bottom:58px;width:0;height:0;border-left:190px solid transparent;border-right:190px solid transparent;border-bottom:290px solid #293d2b;filter:drop-shadow(0 12px 0 #18281d)}
-.mountain.one{left:0;transform:scale(.9);border-bottom-color:#30452e}
-.mountain.two{right:-3%;transform:scale(1.15);border-bottom-color:#1f3427}
-.castle{position:absolute;bottom:65px;left:50%;transform:translateX(-50%);width:340px;height:260px;filter:drop-shadow(0 20px 18px #0008);animation:castleFloat 5s ease-in-out infinite}
-.castle-wall{position:absolute;bottom:0;left:53px;width:234px;height:155px;background:linear-gradient(90deg,#746c55,#c2ae7e 35%,#8c8062 70%,#514c3e);border:5px solid #3d3b30;border-bottom:0}
-.castle-wall:before{content:"";position:absolute;inset:15px 13px;background:repeating-linear-gradient(0deg,transparent 0 31px,#494638 32px 35px),repeating-linear-gradient(90deg,transparent 0 49px,#494638 50px 53px);opacity:.45}
-.tower{position:absolute;bottom:0;width:83px;height:210px;background:linear-gradient(90deg,#5d5847,#c6b78e 42%,#81775b);border:5px solid #3c3a30}
-.tower.left{left:17px}.tower.right{right:17px;height:230px}
-.tower:before{content:"";position:absolute;top:-28px;left:-8px;width:calc(100% + 6px);height:30px;background:repeating-linear-gradient(90deg,#b8a77d 0 18px,#514a39 19px 23px);border:4px solid #3b382e}
-.tower:after{content:"";position:absolute;left:28px;bottom:0;width:22px;height:62px;border-radius:50% 50% 0 0;background:#292b24;box-shadow:0 0 15px #f6be55}
-.keep{position:absolute;bottom:0;left:118px;width:105px;height:225px;background:linear-gradient(90deg,#74674c,#d1bc8b 48%,#786e53);border:5px solid #3d392e}
-.keep:before{content:"";position:absolute;top:-38px;left:-9px;width:calc(100% + 10px);height:40px;background:repeating-linear-gradient(90deg,#d4c18f 0 23px,#514a39 24px 29px);border:4px solid #3d392e}
-.keep:after{content:"";position:absolute;left:36px;bottom:0;width:27px;height:87px;background:#282a24;border-radius:50% 50% 0 0}
-.flag{position:absolute;top:-83px;left:50%;width:4px;height:80px;background:#4c3b25}
-.flag:after{content:"";position:absolute;top:5px;left:4px;width:55px;height:33px;background:linear-gradient(135deg,#b94936,#782b25);clip-path:polygon(0 0,100% 0,80% 50%,100% 100%,0 100%)}
-.castle-ground{position:absolute;bottom:35px;left:-8%;width:116%;height:95px;border-radius:50%;background:radial-gradient(ellipse,#7e9650,#344c31 60%,transparent 72%)}
-.tiny-tree{position:absolute;bottom:93px;width:42px;height:100px;background:#493723;z-index:2}
-.tiny-tree:before{content:"";position:absolute;bottom:33px;left:-24px;width:90px;height:85px;background:#345b37;clip-path:polygon(50% 0,100% 80%,65% 72%,86% 100%,14% 100%,35% 72%,0 80%)}
-.tiny-tree.t1{left:8%}.tiny-tree.t2{right:7%;transform:scale(1.25)}
-.hero-emblem{position:absolute;right:2%;bottom:0;border:1px solid #e8bd6570;background:#17251dd9;padding:13px 19px;color:var(--gold2);font:700 10px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
-/* Stats strip */
-.stats{background:#18241b;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.stats-grid{display:grid;grid-template-columns:repeat(3,1fr)}
-.stat{text-align:center;padding:28px 12px;border-right:1px solid var(--line)}
-.stat:last-child{border:0}.stat strong{display:block;color:var(--gold);font-size:27px;margin-bottom:5px}.stat span{font:10px Arial,sans-serif;color:var(--muted);letter-spacing:.15em;text-transform:uppercase}
-/* About */
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
-.about-visual{min-height:390px;position:relative;border:1px solid var(--line);background:linear-gradient(145deg,#30472e,#18291e);box-shadow:var(--shadow);overflow:hidden;display:grid;place-items:center}
-.about-visual:before,.about-visual:after{content:"";position:absolute;border:1px solid #d9bd7860;border-radius:50%;width:320px;height:320px}
-.about-visual:after{width:250px;height:250px}
-.shield{width:155px;height:190px;display:grid;place-items:center;font-size:90px;color:#f2d18a;background:linear-gradient(145deg,#a87937,#49351f);clip-path:polygon(50% 0,95% 15%,88% 70%,50% 100%,12% 70%,5% 15%);filter:drop-shadow(0 14px 12px #0009);z-index:1}
-.about-stamp{position:absolute;bottom:18px;left:18px;color:#d9c28d;font:10px Arial,sans-serif;letter-spacing:.18em}
-.about-copy h2{font-size:clamp(30px,4vw,46px);line-height:1.1;color:var(--gold2);margin:12px 0 20px}
-.about-copy p{font:15px/1.9 Arial,sans-serif;color:var(--muted)}
-.feature-list{display:grid;gap:17px;margin:28px 0 0}
-.feature{display:flex;gap:15px;align-items:flex-start}
-.feature-icon{flex:0 0 42px;height:42px;display:grid;place-items:center;border:1px solid var(--line);background:#26372a;color:var(--gold);font-size:20px}
-.feature b{display:block;color:#f0dfb8;font-size:16px;margin:1px 0 5px}
-.feature small{font:12px/1.6 Arial,sans-serif;color:var(--muted)}
-/* Features */
-.features{background:linear-gradient(180deg,#19271d,#121a14);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.card{position:relative;min-height:260px;padding:30px 25px;background:linear-gradient(145deg,#2a3b2c,#1a281e);border:1px solid var(--line);box-shadow:0 12px 28px #0003;transition:.35s;overflow:hidden}
-.card:after{content:"";position:absolute;width:140px;height:140px;border:1px solid #d9b96b20;border-radius:50%;right:-65px;bottom:-65px;transition:.4s}
-.card:hover{transform:translateY(-8px);border-color:#e8bd6590}.card:hover:after{transform:scale(1.4)}
-.card-icon{font-size:38px;margin-bottom:20px;filter:drop-shadow(0 5px 5px #0005)}
-.card h3{font-size:22px;color:var(--gold2);margin:0 0 12px}
-.card p{font:13px/1.8 Arial,sans-serif;color:var(--muted);margin:0}
-/* Gallery */
-.gallery-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:190px 190px;gap:15px}
-.shot{position:relative;overflow:hidden;border:1px solid var(--line);background:linear-gradient(135deg,#425e39,#1d3426);display:flex;align-items:end;padding:20px;isolation:isolate}
-.shot:first-child{grid-row:span 2}
-.shot:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 50% 25%,#e5c47755,transparent 35%),linear-gradient(145deg,transparent,#07130eaa)}
-.shot:after{content:"";position:absolute;inset:auto -10% -40% -10%;height:70%;z-index:-1;background:linear-gradient(160deg,#6b8746,#243d2b);clip-path:polygon(0 30%,100% 0,100% 100%,0 100%)}
-.shot .scene{position:absolute;top:18%;left:50%;transform:translateX(-50%);font-size:clamp(50px,8vw,100px);filter:drop-shadow(0 10px 8px #0008);transition:.5s}
-.shot:hover .scene{transform:translateX(-50%) translateY(-9px) scale(1.08)}
-.shot h3{font-size:19px;margin:0;color:#ffedc3;text-shadow:0 2px 5px #000}
-.shot span{display:block;font:10px Arial,sans-serif;color:#e1d4b2;letter-spacing:.16em;text-transform:uppercase;margin-top:6px}
-/* News */
-.news{background:#18241b;border-top:1px solid var(--line)}
-.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.news-card{border:1px solid var(--line);background:#202e23;overflow:hidden;transition:.3s}
-.news-card:hover{transform:translateY(-6px)}
-.news-art{height:145px;display:grid;place-items:center;font-size:58px;background:radial-gradient(circle at 50% 35%,#8b7848,#354a30 70%)}
-.news-body{padding:22px}
-.news-date{font:10px Arial,sans-serif;color:var(--gold);letter-spacing:.16em;text-transform:uppercase}
-.news-body h3{font-size:20px;color:var(--gold2);margin:12px 0}
-.news-body p{font:12px/1.7 Arial,sans-serif;color:var(--muted);margin:0}
-/* CTA */
-.download{padding:90px 0;background:radial-gradient(ellipse at 50% 100%,#435b35,#17251b 70%);border-top:1px solid var(--line);text-align:center;position:relative;overflow:hidden}
-.download:before{content:"⚔";position:absolute;font-size:300px;color:#e9c77708;left:5%;top:-80px;transform:rotate(-25deg)}
-.download h2{font-size:clamp(34px,5vw,58px);color:var(--gold2);margin:14px 0}
-.download p{font:14px/1.8 Arial,sans-serif;color:var(--muted);max-width:590px;margin:0 auto 30px}
-.download .btn{min-width:210px}
-footer{padding:35px 0;background:#0d130f;border-top:1px solid var(--line)}
-.footer-row{display:flex;justify-content:space-between;align-items:center;gap:25px;flex-wrap:wrap}
-.footer-brand{color:var(--gold);font-size:18px;letter-spacing:.1em}
-.footer-copy{font:11px/1.7 Arial,sans-serif;color:#8f927f}
-.socials{display:flex;gap:10px}.socials a{width:35px;height:35px;display:grid;place-items:center;border:1px solid var(--line);color:var(--gold);font:12px Arial,sans-serif;transition:.2s}.socials a:hover{background:var(--gold);color:#171d19}
-/* motion */
-.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s ease,transform .7s ease}
-.reveal.visible{opacity:1;transform:none}
-@keyframes rise{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
-@keyframes floatIn{from{opacity:0;transform:translateY(30px) scale(.96)}to{opacity:1;transform:none}}
-@keyframes castleFloat{0%,100%{translate:0 0}50%{translate:0 -8px}}
-@media(max-width:900px){
- .nav-links{gap:15px}.nav-links a{font-size:9px}.hero-grid{grid-template-columns:1fr 1fr}.hero-art{transform:scale(.88);transform-origin:center}
- .cards{grid-template-columns:repeat(2,1fr)}.about-grid{gap:35px}
-}
-@media(max-width:700px){
- .container{width:min(100% - 30px,560px)}.nav{height:66px}.brand{font-size:15px}.brand-mark{width:32px;height:36px;font-size:19px}
- .menu-toggle{display:block}.nav-cta{display:none}
- .nav-links{display:none;position:absolute;top:66px;left:0;right:0;padding:18px 25px 24px;background:#121b15;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}
- .nav-links.open{display:flex}.nav-links a{padding:14px 4px;border-bottom:1px solid #ffffff12;font-size:11px}
- .hero{min-height:auto;padding:120px 0 55px}.hero-grid{grid-template-columns:1fr;gap:0}.hero-copy{text-align:center}.hero-kicker{justify-content:center}
- h1{font-size:clamp(48px,14vw,76px)}.hero-copy p{margin:22px auto 27px;font-size:14px}.hero-actions{justify-content:center}.hero-note{margin-top:20px}
- .hero-art{height:340px;transform:scale(.78);transform-origin:top center;margin:0 auto -65px;width:100%;max-width:470px}
- .moon{width:160px;height:160px}.castle{transform:translateX(-50%) scale(.82);transform-origin:bottom center}
- .section{padding:72px 0}.section-sub{margin-bottom:35px;font-size:13px}
- .stats-grid{grid-template-columns:1fr}.stat{padding:17px;border-right:0;border-bottom:1px solid var(--line)}.stat:last-child{border:0}
- .about-grid{grid-template-columns:1fr;gap:35px}.about-visual{min-height:290px}.about-copy h2{text-align:center}
- .cards{grid-template-columns:1fr}.card{min-height:210px}
- .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:210px 150px 150px}.shot:first-child{grid-column:span 2;grid-row:auto}
- .news-grid{grid-template-columns:1fr}.news-art{height:130px}
- .download{padding:70px 0}.footer-row{justify-content:center;text-align:center;flex-direction:column}
-}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
-
-/* Premium responsive refresh */
-:root{--bg:#0b1510;--panel:#17251c;--panel2:#203329;--gold:#edc875;--gold2:#ffedc2;--line:rgba(232,189,101,.22)}
-body{background:radial-gradient(ellipse at 50% -15%,#29442f 0,transparent 48%),#0b1510;font-family:Inter,Arial,sans-serif}
-.container{width:min(1240px,calc(100% - 64px))}
-header{background:rgba(8,17,12,.86);border-bottom-color:#d6b66c33}
-.brand{font-family:Georgia,serif;letter-spacing:.1em}
-.brand-mark{border-radius:11px;clip-path:none;box-shadow:inset 0 1px #fff8,0 5px 16px #0008}
-.nav-links a{font-size:11px;letter-spacing:.1em}
-.hero{min-height:790px;background:radial-gradient(ellipse at 75% 50%,#45613b 0,#233b2a 32%,transparent 66%),linear-gradient(180deg,#172c20,#0b1510);}
-.hero:after{content:"";position:absolute;inset:auto 0 0;height:180px;background:linear-gradient(transparent,#0b1510);pointer-events:none;z-index:-1}
-.hero-art{height:560px;filter:saturate(1.1)}
-.forest-art .valley{position:absolute;bottom:32px;left:-12%;width:124%;height:170px;background:linear-gradient(180deg,#6d8247,#314b32 65%,#182b20);clip-path:polygon(0 46%,15% 25%,30% 42%,48% 5%,66% 35%,82% 18%,100% 45%,100% 100%,0 100%);border-radius:50% 50% 0 0}
-.forest-art .pine{position:absolute;bottom:100px;width:105px;height:260px;z-index:2;background:linear-gradient(90deg,#14291d,#2d5937 52%,#183323);clip-path:polygon(50% 0,67% 22%,60% 22%,80% 43%,70% 43%,94% 68%,65% 65%,83% 88%,17% 88%,35% 65%,6% 68%,30% 43%,20% 43%,40% 22%,33% 22%);filter:drop-shadow(0 12px 9px #0007)}
-.forest-art .pine:after{content:"";position:absolute;bottom:0;left:47%;height:45px;width:10px;background:#4b3825}
-.pine-a{left:3%;transform:scale(.8);transform-origin:bottom}.pine-b{left:17%;transform:scale(1.13);transform-origin:bottom}.pine-c{left:35%;transform:scale(.72);transform-origin:bottom}.pine-d{right:3%;transform:scale(1.18);transform-origin:bottom}.pine-e{right:20%;transform:scale(.82);transform-origin:bottom}.pine-f{right:38%;transform:scale(.64);transform-origin:bottom}
-.forest-mist{position:absolute;inset:45% -10% 0;background:linear-gradient(180deg,transparent,#a4b88a22 55%,transparent);filter:blur(18px);z-index:3}
-.hero-emblem{z-index:4;right:0;bottom:12px;border-radius:999px;padding:14px 22px;backdrop-filter:blur(12px);letter-spacing:.12em}
-.moon{opacity:.9;right:18%;top:3%;box-shadow:0 0 110px #f5d68a55}
-.section{padding:112px 0}
-.section-title{font-family:Georgia,serif;letter-spacing:-.025em}
-.section-sub{font-size:15px}
-.about-visual{border-radius:24px;min-height:430px;background:radial-gradient(circle at 50% 38%,#607c49,#233a2a 60%,#132219);box-shadow:0 25px 70px #0006}
-.shield{border-radius:25px;clip-path:polygon(50% 0,92% 15%,86% 68%,50% 100%,14% 68%,8% 15%);box-shadow:0 20px 40px #0008}
-.card,.news-card{border-radius:18px;overflow:hidden;box-shadow:0 14px 35px #0003}
-.card{background:linear-gradient(145deg,#203429,#14231a);border:1px solid #d8bd7640;padding:30px;min-height:265px}
-.card:hover,.news-card:hover{border-color:#e8bd6580;box-shadow:0 22px 45px #0006}
-.card-icon{border-radius:14px;background:linear-gradient(145deg,#354d37,#1a2c20);border:1px solid #d8bd7644}
-.more-btn{margin-top:18px;padding:10px 0;border:0;border-bottom:1px solid #e8bd6580;background:transparent;color:var(--gold2);font:700 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
-.more-btn span{margin-left:8px;color:var(--gold)}.more-btn:hover{color:#fff}
-.gallery-grid{gap:16px}.shot{border-radius:18px;border:1px solid #e8bd6540;min-height:230px}.shot:first-child{min-height:300px}
-.news-card{border:1px solid #e8bd6533}.news-art{background:radial-gradient(circle at 50% 35%,#8b7848,#253d2b 70%)}
-.download{background:radial-gradient(ellipse at 50% 100%,#425f3b,#14251a 70%);}
-.btn,.nav-cta{border-radius:10px;clip-path:none;min-height:48px}
-.btn.secondary{border-radius:10px}
-.info-modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:22px;opacity:0;visibility:hidden;transition:.25s}
-.info-modal.active{opacity:1;visibility:visible}.modal-backdrop{position:absolute;inset:0;background:#030906d9;backdrop-filter:blur(8px)}
-.modal-panel{position:relative;width:min(520px,100%);padding:38px;border:1px solid #e8bd6570;border-radius:22px;background:linear-gradient(145deg,#263c2c,#101d15);box-shadow:0 30px 90px #000b;transform:translateY(18px);transition:.25s}
-.info-modal.active .modal-panel{transform:none}.modal-panel h2{font: bold clamp(27px,5vw,38px)/1.1 Georgia,serif;color:var(--gold2);margin:15px 0}.modal-panel p{font:15px/1.8 Arial,sans-serif;color:#d1d4c2;margin:0 0 25px}.modal-close{position:absolute;right:15px;top:12px;border:0;background:transparent;color:var(--gold2);font-size:30px;cursor:pointer}.modal-play{display:inline-flex}.modal-open{overflow:hidden}
-@media(max-width:900px){.container{width:min(100% - 40px,700px)}.hero{min-height:720px}.hero-grid{grid-template-columns:1fr 1fr}.hero-art{height:470px}.section{padding:86px 0}}
-@media(max-width:700px){
- .container{width:calc(100% - 34px)}.nav{height:66px}.hero{padding:112px 0 40px;min-height:0}.hero-grid{grid-template-columns:1fr;gap:5px}.hero-copy{text-align:center}.hero-kicker{justify-content:center}h1{font-size:clamp(48px,14vw,72px);margin:18px 0}.hero-copy p{font-size:14px;line-height:1.75;max-width:440px}.hero-art{height:320px;max-width:440px;margin:0 auto -22px;transform:none}.moon{width:115px;height:115px;right:19%;top:0}.mountain{border-left-width:125px;border-right-width:125px;border-bottom-width:195px;bottom:40px}.forest-art .valley{height:120px;bottom:18px}.forest-art .pine{height:170px;width:70px;bottom:68px}.pine-a{left:-1%}.pine-b{left:15%}.pine-c{left:34%}.pine-d{right:-1%}.pine-e{right:15%}.pine-f{right:34%}.hero-emblem{font-size:8px;right:50%;transform:translateX(50%);bottom:4px;white-space:nowrap;padding:10px 14px}
- .section{padding:70px 0}.section-title{font-size:clamp(31px,9vw,43px)}.section-sub{font-size:13px;line-height:1.7;margin-bottom:30px}.stats-grid{grid-template-columns:repeat(3,1fr)}.stat{padding:17px 5px;border-right:1px solid var(--line);border-bottom:0}.stat strong{font-size:21px}.stat span{font-size:8px;letter-spacing:.07em;line-height:1.4;display:block}.about-grid{gap:28px}.about-visual{min-height:250px}.shield{width:112px;height:138px;font-size:65px}.about-copy h2{text-align:left;font-size:32px}.about-copy p{font-size:14px}.feature small{font-size:11px;line-height:1.6}.cards{grid-template-columns:1fr;gap:14px}.card{min-height:0;padding:24px}.card p{font-size:13px;line-height:1.7}.gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:190px 150px 150px;gap:10px}.shot,.shot:first-child{min-height:0}.shot:first-child{grid-column:span 2}.shot .scene{font-size:56px;top:12%}.shot h3{font-size:15px}.shot span{font-size:8px}.news-grid{gap:13px}.news-card{display:grid;grid-template-columns:110px 1fr}.news-art{height:100%;min-height:135px;font-size:42px}.news-body{padding:15px}.news-body h3{font-size:17px;margin:8px 0}.news-body p{font-size:11px}.download{padding:65px 0}.download h2{font-size:36px}.footer-row{gap:18px}.modal-panel{padding:30px 24px}.modal-panel p{font-size:14px}
-}
-@media(max-width:380px){.stats-grid{grid-template-columns:1fr}.stat{border-right:0;border-bottom:1px solid var(--line)}.gallery-grid{grid-template-rows:170px 135px 135px}.hero-art{height:285px}}
-
+@keyframes fxShine{from{background-position:100% 0}to{background-position:-160% 0}}
+@keyframes fxSweep{0%,55%{left:-60%}85%,100%{left:140%}}
+@keyframes fxMoon{50%{box-shadow:0 0 170px 25px #f5d68a77}}
+@keyframes fxSway{from{rotate:-2deg}to{rotate:2deg}}
+@keyframes fxMist{from{translate:-7% 0}to{translate:7% 0}}
+@keyframes fxShield{50%{translate:0 -14px;filter:drop-shadow(0 0 28px #edc875)}}
+@keyframes fxSpin{to{rotate:360deg}}
+@keyframes fxBob{50%{translate:0 -10px}}
 </style>
-</head>
-<body>
-<header id="header">
-  <div class="container nav">
-    <a class="brand" href="#home" aria-label="LORD OF MOBILE — главная"><span class="brand-mark">♜</span><span>LORD OF MOBILE</span></a>
-    <nav class="nav-links" id="navLinks" aria-label="Главная навигация">
-      <a href="#home">Главная</a><a href="#about">Об игре</a><a href="#features">Возможности</a><a href="#gallery">Галерея</a><a href="#news">Новости</a>
-    </nav>
-    <a class="nav-cta" href="#download">Играть сейчас</a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
-  </div>
-</header>
-
-<main>
-<section class="hero" id="home">
- <div class="container hero-grid">
-  <div class="hero-copy">
-   <div class="hero-kicker">Твоё королевство ждёт</div>
-   <h1>LORD <span>OF MOBILE</span></h1>
-   <p>Построй могущественное королевство, собери армию храбрых воинов и отправляйся завоёвывать новые земли. Твоя легенда начинается здесь.</p>
-   <div class="hero-actions">
-    <a class="btn" href="#download">⚔ Начать игру</a>
-    <a class="btn secondary" href="#about">Узнать больше</a>
-   </div>
-   <div class="hero-note">СТРОЙ · СРАЖАЙСЯ · РАЗВИВАЙСЯ</div>
-  </div>
-  <div class="hero-art forest-art" aria-label="Средневековая долина с хвойным лесом">
-   <div class="moon"></div><div class="mountain one"></div><div class="mountain two"></div>
-   <div class="valley"></div>
-   <div class="pine pine-a"></div><div class="pine pine-b"></div><div class="pine pine-c"></div>
-   <div class="pine pine-d"></div><div class="pine pine-e"></div><div class="pine pine-f"></div>
-   <div class="forest-mist"></div>
-   <div class="hero-emblem">⚜ Твоё королевство начинается здесь</div>
-  </div>
- </div>
-</section>
-
-<div class="stats">
- <div class="container stats-grid">
-  <div class="stat"><strong>⚔</strong><span>Эпические сражения</span></div>
-  <div class="stat"><strong>♜</strong><span>Строительство королевства</span></div>
-  <div class="stat"><strong>♛</strong><span>Твоя собственная легенда</span></div>
- </div>
-</div>
-
-<section class="section" id="about">
- <div class="container about-grid">
-  <div class="about-visual reveal"><div class="shield">♜</div><div class="about-stamp">LORD OF MOBILE · BUILD YOUR KINGDOM</div></div>
-  <div class="about-copy reveal">
-   <div class="eyebrow">О мире игры</div><h2>Создай королевство. Стань легендой.</h2>
-   <div class="gold-line" style="margin-left:0"></div>
-   <p>LORD OF MOBILE — игра о сражениях, строительстве и развитии собственного королевства. Расширяй владения, добывай ресурсы, улучшай постройки и готовь войско к новым испытаниям.</p>
-   <div class="feature-list">
-    <div class="feature"><div class="feature-icon">🏰</div><div><b>Развивай замок</b><small>Строй и улучшай здания, открывай новые возможности.</small></div></div>
-    <div class="feature"><div class="feature-icon">🛡️</div><div><b>Собирай армию</b><small>Веди своих воинов к победе и расширяй территорию.</small></div></div>
-    <div class="feature"><div class="feature-icon">🌲</div><div><b>Добывай ресурсы</b><small>Развивай производство и укрепляй своё королевство.</small></div></div>
-   </div>
-  </div>
- </div>
-</section>
-
-<section class="section features" id="features">
- <div class="container">
-  <div class="eyebrow" style="text-align:center">Твой путь к величию</div>
-  <h2 class="section-title">Возможности игры</h2><div class="gold-line"></div>
-  <p class="section-sub">Каждое решение приближает тебя к победе. Построй свою стратегию и стань правителем новых земель.</p>
-  <div class="cards">
-   <article class="card reveal"><div class="card-icon">🏰</div><h3>Строй и улучшай</h3><p>Возводи здания, развивай замок и превращай небольшое поселение в сильное королевство.</p><button class="more-btn" type="button" data-title="Стройка и развитие" data-info="Размещай постройки в своём королевстве, открывай новые возможности и постепенно расширяй владения. Развитие базы помогает подготовиться к следующим сражениям.">Подробнее <span aria-hidden="true">↗</span></button></article>
-   <article class="card reveal"><div class="card-icon">⚔️</div><h3>Сражайся за земли</h3><p>Отправляй армию в бой, побеждай противников и открывай путь к новым территориям.</p><button class="more-btn" type="button" data-title="Битвы за территории" data-info="Главный режим LORD OF MOBILE — бой за земли противника. Побеждай врагов, захватывай участки и продвигайся к победе над вражеским королевством.">Подробнее <span aria-hidden="true">↗</span></button></article>
-   <article class="card reveal"><div class="card-icon">🌳</div><h3>Собирай ресурсы</h3><p>Организуй добычу и производство, чтобы у твоего королевства всегда были силы для роста.</p><button class="more-btn" type="button" data-title="Ресурсы и производство" data-info="Развивай хозяйство: лесорубы и постройки помогают получать ресурсы. Используй заработанную в игре валюту для строительства и расширения королевства.">Подробнее <span aria-hidden="true">↗</span></button></article>
-   <article class="card reveal"><div class="card-icon">👑</div><h3>Развивай мастерство</h3><p>Продвигайся вперёд, получай награды и отмечай свои достижения на пути правителя.</p><button class="more-btn" type="button" data-title="Путь мастерства" data-info="Отслеживай свой игровой прогресс и открывай награды по мере продвижения. Мастерство показывает достижения игрока и отличается от обычного уровня.">Подробнее <span aria-hidden="true">↗</span></button></article>
-   <article class="card reveal"><div class="card-icon">🛡️</div><h3>Укрепляй оборону</h3><p>Защищай свои владения и готовься к новым испытаниям на поле битвы.</p><button class="more-btn" type="button" data-title="Защита владений" data-info="Продумывай развитие своей территории и используй армию, чтобы удерживать захваченные земли. Каждое улучшение помогает сделать королевство устойчивее.">Подробнее <span aria-hidden="true">↗</span></button></article>
-   <article class="card reveal"><div class="card-icon">🏆</div><h3>Добивайся побед</h3><p>Становись сильнее с каждым сражением и оставь своё имя в истории королевства.</p><button class="more-btn" type="button" data-title="Победы и достижения" data-info="Побеждай в битвах, зарабатывай игровую валюту и открывай новые этапы развития. Каждая победа становится частью истории твоего королевства.">Подробнее <span aria-hidden="true">↗</span></button></article>
-  </div>
- </div>
-</section>
-
-<section class="section" id="gallery">
- <div class="container">
-  <div class="eyebrow" style="text-align:center">Мир LORD OF MOBILE</div>
-  <h2 class="section-title">Галерея</h2><div class="gold-line"></div>
-  <p class="section-sub">Здесь появятся настоящие скриншоты твоей игры. Пока это тематические иллюстрации-заглушки.</p>
-  <div class="gallery-grid">
-   <div class="shot"><div class="scene">🏰</div><div><h3>Королевство</h3><span>Твоя крепость и владения</span></div></div>
-   <div class="shot"><div class="scene">⚔️</div><div><h3>Сражение</h3><span>Битва за новые земли</span></div></div>
-   <div class="shot"><div class="scene">🌲</div><div><h3>Ресурсы</h3><span>Развитие и производство</span></div></div>
-   <div class="shot"><div class="scene">🛡️</div><div><h3>Воины</h3><span>Твоя армия</span></div></div>
-   <div class="shot"><div class="scene">👑</div><div><h3>Путь правителя</h3><span>Награды и достижения</span></div></div>
-  </div>
- </div>
-</section>
-
-<section class="section news" id="news">
- <div class="container">
-  <div class="eyebrow" style="text-align:center">Хроники королевства</div>
-  <h2 class="section-title">Новости и обновления</h2><div class="gold-line"></div>
-  <p class="section-sub">Следи за развитием LORD OF MOBILE и не пропускай новые события.</p>
-  <div class="news-grid">
-   <article class="news-card reveal"><div class="news-art">🏰</div><div class="news-body"><div class="news-date">Новости проекта</div><h3>Новые облики замка</h3><p>Следи за обновлениями внешнего вида королевства и его построек.</p></div></article>
-   <article class="news-card reveal"><div class="news-art">⚔️</div><div class="news-body"><div class="news-date">Игровой процесс</div><h3>Больше битв и побед</h3><p>Собирай войско, сражайся и расширяй границы своих владений.</p></div></article>
-   <article class="news-card reveal"><div class="news-art">👑</div><div class="news-body"><div class="news-date">Развитие</div><h3>Твой путь мастерства</h3><p>Развивай королевство, открывай награды и становись сильнее.</p></div></article>
-  </div>
- </div>
-</section>
-
-<section class="download" id="download">
- <div class="container reveal">
-  <div class="eyebrow">Твоё приключение начинается</div>
-  <h2>Стань лордом своего мира</h2>
-  <p>Готов построить королевство и привести свою армию к победе? Присоединяйся к миру LORD OF MOBILE.</p>
-  <!-- ЗАМЕНИТЕ # НА РЕАЛЬНУЮ ССЫЛКУ GOOGLE PLAY -->
-  <a class="btn" href="https://play.google.com/store/apps/details?id=com.Lord_Of_Mobile" target="_blank" rel="noopener" id="playButton">▶ Открыть в Google Play</a>
-  <div class="hero-note">LORD OF MOBILE · ТВОЁ КОРОЛЕВСТВО — ТВОИ ПРАВИЛА</div>
- </div>
-</section>
-</main>
-
-<div class="info-modal" id="infoModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
- <div class="modal-backdrop" data-close="true"></div>
- <div class="modal-panel"><button class="modal-close" type="button" aria-label="Закрыть">×</button><div class="eyebrow">LORD OF MOBILE · ИГРОВОЙ МИР</div><h2 id="modalTitle"></h2><p id="modalText"></p><a class="btn modal-play" href="https://play.google.com/store/apps/details?id=com.Lord_Of_Mobile" target="_blank" rel="noopener">Открыть игру</a></div>
-</div>
-
-<footer>
- <div class="container footer-row">
-  <div><div class="footer-brand">♜ LORD OF MOBILE</div><div class="footer-copy">© <span id="year"></span> LORD OF MOBILE. Все права защищены.</div></div>
-  <div class="socials" aria-label="Социальные сети">
-   <a href="https://tiktok.com/@lord_of_mobile" target="_blank" rel="noopener" aria-label="TikTok">TT</a><a href="https://www.instagram.com/lord.of.mobile_official" target="_blank" rel="noopener" aria-label="Instagram">IG</a><a href="https://play.google.com/store/apps/dev?id=5270947510766602082" target="_blank" rel="noopener" aria-label="DOOOR в Google Play">GP</a>
-  </div>
-  <div class="footer-copy">Официальный сайт игры</div>
- </div>
-</footer>
-
+<div id="fxBar"></div>
 <script>
-const menuToggle = document.getElementById('menuToggle');
-const navLinks = document.getElementById('navLinks');
-menuToggle.addEventListener('click', () => {
-  const isOpen = navLinks.classList.toggle('open');
-  menuToggle.setAttribute('aria-expanded', String(isOpen));
-  menuToggle.textContent = isOpen ? '✕' : '☰';
-});
-navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-  navLinks.classList.remove('open');
-  menuToggle.setAttribute('aria-expanded','false');
-  menuToggle.textContent = '☰';
-}));
-document.getElementById('year').textContent = new Date().getFullYear();
+(() => {
+  const bar = document.getElementById('fxBar');
+  const links = [...document.querySelectorAll('.nav-links a')];
+  const onScroll = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+    let current = '#home';
+    document.querySelectorAll('main section[id]').forEach(s => {
+      if (s.getBoundingClientRect().top < innerHeight * .4) current = '#' + s.id;
+    });
+    links.forEach(a => a.classList.toggle('fx-on', a.getAttribute('href') === current));
+  };
+  addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
 
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      observer.unobserve(entry.target);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // Искры над долиной
+  const hero = document.querySelector('.hero');
+  const canvas = document.createElement('canvas');
+  canvas.id = 'fxEmbers';
+  hero.appendChild(canvas);
+  const ctx = canvas.getContext('2d');
+  let w, h, visible = true;
+  const resize = () => { w = canvas.width = hero.clientWidth; h = canvas.height = hero.clientHeight; };
+  addEventListener('resize', resize);
+  resize();
+  const embers = Array.from({length: innerWidth < 700 ? 35 : 80}, () => ({
+    x: Math.random(), y: Math.random(), r: Math.random() * 2 + .6, v: Math.random() * .0012 + .0004
+  }));
+  new IntersectionObserver(e => visible = e[0].isIntersecting).observe(hero);
+  (function draw(t) {
+    requestAnimationFrame(draw);
+    if (!visible) return;
+    ctx.clearRect(0, 0, w, h);
+    ctx.shadowBlur = 12;
+    ctx.shadowColor = '#ff9d35';
+    embers.forEach((p, i) => {
+      p.y -= p.v;
+      if (p.y < 0) { p.y = 1; p.x = Math.random(); }
+      ctx.globalAlpha = p.y * (.6 + .4 * Math.sin(t / 300 + i));
+      ctx.fillStyle = '#ffd880';
+      ctx.beginPath();
+      ctx.arc(p.x * w + Math.sin(t / 900 + i) * 18, p.y * h, p.r, 0, 7);
+      ctx.fill();
+    });
+  })(0);
+
+  // Глубина: луна, горы и лес следуют за мышью
+  const layers = [['.moon',8],['.mountain',14],['.valley',22],['.pine',34]];
+  hero.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    const dx = e.clientX / innerWidth - .5, dy = e.clientY / innerHeight - .5;
+    layers.forEach(([sel, k]) => hero.querySelectorAll('.hero-art ' + sel).forEach(el => {
+      // у сосен свойство translate свободно: покачивание использует rotate
+      el.style.translate = `${-dx * k}px ${-dy * k / 2}px`;
+    }));
+  });
+
+  // 3D-наклон карточек
+  document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      const b = card.getBoundingClientRect();
+      const x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
+      card.style.setProperty('--x', x * 100 + '%');
+      card.style.setProperty('--y', y * 100 + '%');
+      card.style.transform = `perspective(700px) rotateX(${(.5 - y) * 10}deg) rotateY(${(x - .5) * 10}deg) translateY(-6px)`;
+    });
+    card.addEventListener('pointerleave', () => card.style.transform = '');
+  });
+
+  // Сноп искр при нажатии
+  addEventListener('pointerdown', e => {
+    if (!e.target.closest('.btn,.nav-cta,.more-btn,.shot')) return;
+    for (let i = 0; i < 18; i++) {
+      const s = document.createElement('i');
+      s.className = 'fx-spark';
+      s.style.left = e.clientX + 'px';
+      s.style.top = e.clientY + 'px';
+      document.body.appendChild(s);
+      const a = Math.PI * 2 * i / 18, d = 40 + Math.random() * 60;
+      s.animate([{transform:'none', opacity:1},
+        {transform:`translate(${Math.cos(a) * d}px,${Math.sin(a) * d + 30}px) scale(0)`, opacity:0}],
+        {duration:700, easing:'ease-out'}).onfinish = () => s.remove();
     }
   });
-},{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-const header = document.getElementById('header');
-window.addEventListener('scroll', () => {
-  header.style.boxShadow = window.scrollY > 20 ? '0 8px 28px #0006' : 'none';
-},{passive:true});
-
-
-
-const infoModal = document.getElementById('infoModal');
-const modalTitle = document.getElementById('modalTitle');
-const modalText = document.getElementById('modalText');
-function closeInfoModal(){ infoModal.classList.remove('active'); infoModal.setAttribute('aria-hidden','true'); document.body.classList.remove('modal-open'); }
-document.querySelectorAll('.more-btn').forEach(button => button.addEventListener('click', () => {
-  modalTitle.textContent = button.dataset.title;
-  modalText.textContent = button.dataset.info;
-  infoModal.classList.add('active'); infoModal.setAttribute('aria-hidden','false'); document.body.classList.add('modal-open');
-}));
-infoModal.querySelector('.modal-close').addEventListener('click', closeInfoModal);
-infoModal.querySelector('.modal-backdrop').addEventListener('click', closeInfoModal);
-document.addEventListener('keydown', event => { if(event.key === 'Escape') closeInfoModal(); });
-
+})();
 </script>
-</body>
-</html>
